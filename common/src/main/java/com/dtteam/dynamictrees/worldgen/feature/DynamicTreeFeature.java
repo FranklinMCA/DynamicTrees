@@ -86,7 +86,7 @@ public class DynamicTreeFeature extends Feature<NoneFeatureConfiguration> {
     protected static Holder<Biome> getNoiseBiome(LevelContext levelContext, BlockPos pos) {
         if (DTConfigs.SERVER.sampleNoiseBiome.get())
             return levelContext.accessor().getUncachedNoiseBiome(pos.getX() >> 2, pos.getY() >> 2, pos.getZ() >> 2);
-        return levelContext.accessor().getBiome(pos);
+        return levelContext.level().getBiome(pos);
     }
 
     public static boolean validTreePos(LevelSimulatedReader pLevel, BlockPos pPos) {
